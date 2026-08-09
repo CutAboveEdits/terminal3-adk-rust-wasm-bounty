@@ -1,0 +1,16 @@
+# Sealed vault registration + maps
+timestamp: 2026-08-09T09:43:50.994Z
+environment: sandbox
+nodeUrl: https://cn-api.sg.testnet.t3n.terminal3.io
+tenantDid: did:t3n:f3a4c642955d4a144cc04917a0c80f7391428844
+tail: sealed-vault
+version: 0.1.0
+scriptName: z:f3a4c642955d4a144cc04917a0c80f7391428844:sealed-vault
+contractId: 571
+wasmBytes: 158914
+result: {
+  "name": "z:f3a4c642955d4a144cc04917a0c80f7391428844:sealed-vault",
+  "contract_id": 571
+}
+maps: secrets, agent-state
+status: OK

@@ -1,0 +1,44 @@
+[
+  {
+    "id": "env",
+    "title": "Runtime environment",
+    "status": "info",
+    "detail": "Node v24.11.1, OS win32 x64, @terminal3/t3n-sdk@3.17.0, engines.node=>=18.0.0, package.type=module"
+  },
+  {
+    "id": "obfuscation",
+    "title": "Published package readability / stack traces",
+    "status": "observed",
+    "detail": "Main entry appears bundled/minified (D:\\Solana Bounty\\t3n-adk-bounty\\node_modules\\@terminal3\\t3n-sdk\\dist\\index.js, 1154766 chars, 3 lines). Runtime errors surface opaque identifiers — hurts DX when debugging WASM/handshake failures."
+  },
+  {
+    "id": "handshake-sandbox",
+    "title": "Handshake + auth on sandbox",
+    "status": "not_reproduced",
+    "detail": "SUCCESS. node=https://cn-api.sg.testnet.t3n.terminal3.io did=did:t3n:f3a4c642955d4a144cc04917a0c80f7391428844. unsafe_trust_server undefined failure NOT observed on this run."
+  },
+  {
+    "id": "handshake-testnet",
+    "title": "Handshake + auth on testnet",
+    "status": "not_reproduced",
+    "detail": "SUCCESS. node=https://cn-api.sg.testnet.t3n.terminal3.io did=did:t3n:f3a4c642955d4a144cc04917a0c80f7391428844. unsafe_trust_server undefined failure NOT observed on this run."
+  },
+  {
+    "id": "esm",
+    "title": "ESM / module resolution under tsx",
+    "status": "observed",
+    "detail": "Plain Node ESM (`\"type\":\"module\"` + `tsx`) imports `@terminal3/t3n-sdk` successfully. Docs warn Vite/Next/Turbopack can break WASM component loading — recommend server-only / unbundled scripts for first bring-up."
+  },
+  {
+    "id": "tenant-baseurl",
+    "title": "TenantClient requires explicit baseUrl: getNodeUrl()",
+    "status": "observed",
+    "detail": "Per official common-errors docs: omitting baseUrl on TenantClient can fail at request time even after setEnvironment(). Our scripts always pass baseUrl: getNodeUrl()."
+  },
+  {
+    "id": "node-engines",
+    "title": "Node engine floor vs WASM reality",
+    "status": "observed",
+    "detail": "SDK engines.node=>=18.0.0; this run used v24.11.1. Community reports Node 16 WASM compile failures — use Node 20+."
+  }
+]

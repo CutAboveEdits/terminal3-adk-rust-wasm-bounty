@@ -1,0 +1,24 @@
+# Sealed vault invoke proof
+timestamp: 2026-08-09T09:43:56.497Z
+environment: sandbox
+nodeUrl: https://cn-api.sg.testnet.t3n.terminal3.io
+tenantDid: did:t3n:f3a4c642955d4a144cc04917a0c80f7391428844
+scriptName: z:f3a4c642955d4a144cc04917a0c80f7391428844:sealed-vault
+scriptVersion: 0.1.0
+initResult: {
+  "agent_did": "did:t3n:f3a4c642955d4a144cc04917a0c80f7391428844",
+  "contract_version": "0.1.0",
+  "execution_status": "PENDING",
+  "status": "SUCCESS",
+  "task_hash": "0x9f8ac32d_bounty_demo_task",
+  "tokens_escrowed": 100
+}
+releaseResult: {
+  "agent_did": "did:t3n:f3a4c642955d4a144cc04917a0c80f7391428844",
+  "contract_version": "0.1.0",
+  "execution_status": "COMPLETED",
+  "status": "SUCCESS",
+  "task_hash": "0x9f8ac32d_bounty_demo_task",
+  "tokens_released": 100
+}
+status: OK

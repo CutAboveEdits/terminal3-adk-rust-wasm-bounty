@@ -1,0 +1,49 @@
+# DX / Bug Audit Evidence
+timestamp: 2026-08-09T09:44:21.446Z
+
+## [info] env — Runtime environment
+
+Node v24.11.1, OS win32 x64, @terminal3/t3n-sdk@3.17.0, engines.node=>=18.0.0, package.type=module
+
+## [observed] obfuscation — Published package readability / stack traces
+
+Main entry appears bundled/minified (D:\Solana Bounty\t3n-adk-bounty\node_modules\@terminal3\t3n-sdk\dist\index.js, 1154766 chars, 3 lines). Runtime errors surface opaque identifiers — hurts DX when debugging WASM/handshake failures.
+
+## [not_reproduced] handshake-sandbox — Handshake + auth on sandbox
+
+SUCCESS. node=https://cn-api.sg.testnet.t3n.terminal3.io did=did:t3n:f3a4c642955d4a144cc04917a0c80f7391428844. unsafe_trust_server undefined failure NOT observed on this run.
+
+## [not_reproduced] handshake-testnet — Handshake + auth on testnet
+
+SUCCESS. node=https://cn-api.sg.testnet.t3n.terminal3.io did=did:t3n:f3a4c642955d4a144cc04917a0c80f7391428844. unsafe_trust_server undefined failure NOT observed on this run.
+
+## [observed] esm — ESM / module resolution under tsx
+
+Plain Node ESM (`"type":"module"` + `tsx`) imports `@terminal3/t3n-sdk` successfully. Docs warn Vite/Next/Turbopack can break WASM component loading — recommend server-only / unbundled scripts for first bring-up.
+
+## [observed] tenant-baseurl — TenantClient requires explicit baseUrl: getNodeUrl()
+
+Per official common-errors docs: omitting baseUrl on TenantClient can fail at request time even after setEnvironment(). Our scripts always pass baseUrl: getNodeUrl().
+
+## [observed] node-engines — Node engine floor vs WASM reality
+
+SDK engines.node=>=18.0.0; this run used v24.11.1. Community reports Node 16 WASM compile failures — use Node 20+.
+
+## [reproduced] package-json-exports — Cannot resolve @terminal3/t3n-sdk/package.json
+
+ERR_PACKAGE_PATH_NOT_EXPORTED: Package subpath './package.json' is not defined by "exports" in node_modules/@terminal3/t3n-sdk/package.json.
+Reproduction: `createRequire(import.meta.url).resolve("@terminal3/t3n-sdk/package.json")` under Node 24 + tsx.
+Workaround: resolve the main entry, then read `../package.json` relative to `dist/`.
+Suggested fix: add `"./package.json": "./package.json"` to the package exports map.
+
+## [observed] docs-api-drift — tenant.me() vs tenant.tenant.me()
+
+Official set-up-dev-env docs show `await tenant.me()`, but @terminal3/t3n-sdk@3.17.0 exposes `me()` on `TenantNamespace` as `tenant.tenant.me()`. Calling `tenant.me()` throws `TypeError: tenant.me is not a function`.
+
+## [observed] env-alias — sandbox and testnet resolve to same node
+
+With SDK 3.17.0, both `setEnvironment("sandbox")` and `setEnvironment("testnet")` resolved to `https://cn-api.sg.testnet.t3n.terminal3.io` on this date. Document cluster aliases clearly for builders.
+
+## [info] community-handshake — unsafe_trust_server reports
+
+Superteam listing comments (Mateus Schneider et al.) reported `client.handshake()` failing with `unsafe_trust_server` undefined and obfuscated SDK surfaces. Not reproduced on v3.17.0 / 2026-08-09 from this Windows Node 24 environment — likely fixed or environment-specific. Sponsor Ian Chong noted a Tuesday fix and recommended SDK v3.

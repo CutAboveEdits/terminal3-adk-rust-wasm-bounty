@@ -1,0 +1,29 @@
+/// Sealed Agent Vault — stores agent execution state in tenant KV inside the TEE
+/// and releases escrowed tokens only when the expected task hash matches.
+package z:sealed-agent-vault@0.1.0;
+
+world sealed-agent-vault {
+    import host:tenant/tenant-context@1.0.0;
+    import host:interfaces/logging@2.1.0;
+    import host:interfaces/kv-store@2.1.0;
+
+    export contracts;
+}
+
+interface contracts {
+    record generic-input {
+        input:        option<list<u8>>,
+        user-profile: option<list<u8>>,
+        context:      option<list<u8>>,
+    }
+
+    /// Persist sealed agent state into z:<tid>:agent-state
+    /// Input:  { agent_did, task_hash, tokens_escrowed }
+    /// Output: { status, agent_did, task_hash, tokens_escrowed, execution_status }
+    init-vault: func(req: generic-input) -> result<list<u8>, string>;
+
+    /// Read sealed state; release tokens if task hash matches
+    /// Input:  { expected_task_hash, mark_completed }
+    /// Output: { status, tokens_released, execution_status, task_hash }
+    release-if-ready: func(req: generic-input) -> result<list<u8>, string>;
+}

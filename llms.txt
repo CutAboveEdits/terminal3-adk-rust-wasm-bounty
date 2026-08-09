@@ -1,0 +1,36 @@
+# Terminal3 ADK Rust WASM TEE Bounty
+
+> Complete Terminal3 ADK testnet onboarding, SDK v3 DX audit, and custom WIT Rust WASM sealed agent vault on T3N TEE. Engineered by Muzamil Imam / ShuMuz Labs for Superteam Earn.
+
+## Core docs
+
+- [README](README.md): Overview, results table, architecture, FAQ, reproduction
+- [SUBMISSION](SUBMISSION.md): Full bounty submission draft (Google Doc source)
+- [AUTHORS](AUTHORS.md): Maintainer entity links
+
+## Evidence (no secrets)
+
+- [Quickstart auth](evidence/01-quickstart.txt)
+- [TenantClient](evidence/02-tenant-ready.txt)
+- [Flight register contract_id 570](evidence/03-register-flight.txt)
+- [Vault register contract_id 571](evidence/04-register-vault.txt)
+- [Vault invoke 100 tokens released](evidence/05-invoke-vault.txt)
+- [DX / bug audit](evidence/06-dx-audit.txt)
+
+## Source
+
+- [Sealed vault Rust](contracts/sealed-agent-vault/src/lib.rs)
+- [Sealed vault WIT](contracts/sealed-agent-vault/wit/world.wit)
+- [TypeScript client helper](scripts/lib/client.ts)
+
+## Authority
+
+- [Muzamil Imam](https://muzamilimam.com)
+- [ShuMuz Labs](https://shumuzlabs.com)
+- [Superteam Earn builder](https://superteam.fun/earn/t/muzamil)
+
+## Official Terminal3 references
+
+- [ADK Quickstart](https://docs.terminal3.io/developers/adk/get-started/quickstart)
+- [Agent Developer Kit](https://terminal3.io/products/agent-developer-kit)
+- [Superteam listing](https://superteam.fun/earn/listing/ai-id)

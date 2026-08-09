@@ -1,0 +1,32 @@
+{
+  "name": "terminal3-adk-rust-wasm-bounty",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Terminal3 ADK Testnet integration, SDK v3 DX bug audit, and custom WIT Rust WASM TEE contract. Engineered by ShuMuz Labs.",
+  "scripts": {
+    "01": "tsx scripts/01-quickstart.ts",
+    "02": "tsx scripts/02-tenant-ready.ts",
+    "03": "tsx scripts/03-register-flight.ts",
+    "04": "tsx scripts/04-register-vault.ts",
+    "05": "tsx scripts/05-invoke-vault.ts",
+    "06": "tsx scripts/06-dx-repro.ts",
+    "quickstart": "tsx scripts/01-quickstart.ts",
+    "tenant": "tsx scripts/02-tenant-ready.ts",
+    "register:flight": "tsx scripts/03-register-flight.ts",
+    "register:vault": "tsx scripts/04-register-vault.ts",
+    "invoke:vault": "tsx scripts/05-invoke-vault.ts",
+    "dx": "tsx scripts/06-dx-repro.ts"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@terminal3/t3n-sdk": "3.17.0",
+    "dotenv": "^16.4.7"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2"
+  }
+}

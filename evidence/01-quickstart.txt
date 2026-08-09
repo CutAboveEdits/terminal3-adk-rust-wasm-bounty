@@ -1,0 +1,7 @@
+# Quickstart proof
+timestamp: 2026-08-09T09:41:36.897Z
+environment: sandbox
+nodeUrl: https://cn-api.sg.testnet.t3n.terminal3.io
+tenantDid: did:t3n:f3a4c642955d4a144cc04917a0c80f7391428844
+address: 0x5257e0e166c2757ea477b83951319a9cef81de01
+status: OK

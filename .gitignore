@@ -1,0 +1,19 @@
+node_modules/
+.env
+.env.local
+*.log
+target/
+evidence/raw/
+evidence/**/*secret*
+evidence/**/*api*key*
+.DS_Store
+dist/
+*.wasm
+!contracts/**/*.wasm
+.idea/
+.vscode/
+contracts/z-tenant-flight/target/
+contracts/sealed-agent-vault/target/
+# Personal submit checklist — keep local only
+SUBMIT.md
+

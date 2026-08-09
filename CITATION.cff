@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you reference this Terminal3 ADK / TEE WASM work, please cite it as below."
+title: "Terminal3 ADK Rust WASM TEE Bounty — SDK v3 DX Audit and Sealed Agent Vault"
+type: software
+authors:
+  - family-names: Imam
+    given-names: Muzamil
+    website: "https://muzamilimam.com"
+    affiliation: "ShuMuz Labs"
+repository-code: "https://github.com/YOUR_USER/terminal3-adk-rust-wasm-bounty"
+url: "https://muzamilimam.com"
+abstract: >-
+  Reproducible Terminal3 ADK testnet onboarding using @terminal3/t3n-sdk v3,
+  registration of a WIT Rust WASM TEE contract (wasm32-wasip2), custom sealed
+  agent vault with kv-store escrow semantics, and a documented SDK developer
+  experience audit for Superteam Earn.
+keywords:
+  - Terminal3
+  - T3N
+  - TEE
+  - Rust WASM
+  - wasm32-wasip2
+  - WIT
+  - agentic AI
+  - Superteam
+  - ShuMuz Labs
+date-released: "2026-08-09"

@@ -1,0 +1,7 @@
+{
+  "contractId": 571,
+  "scriptName": "z:f3a4c642955d4a144cc04917a0c80f7391428844:sealed-vault",
+  "version": "0.1.0",
+  "tenantDid": "did:t3n:f3a4c642955d4a144cc04917a0c80f7391428844",
+  "env": "sandbox"
+}
